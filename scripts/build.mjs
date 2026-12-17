@@ -9,7 +9,7 @@ import { join } from 'node:path'
 
 const USER = 'p32929'
 const STORE_REPO = 'p32929/p32929_openstore'
-const STORE = 'https://openstore.pfay.workers.dev'
+const STORE = 'https://openstore.cc.cd'
 const STORE_APP = slug => `${STORE}/app/${USER}/${slug}`
 const STORE_DEV = `${STORE}/dev/${USER}`
 const ROOT = new URL('..', import.meta.url).pathname
@@ -415,8 +415,8 @@ async function main() {
     featuredCards(),
     link(`https://github.com/${USER}?tab=repositories&sort=updated`, pic('h-new', "What's new", '100%')),
     whatsNewMd(),
-    link('https://openstore.pfay.workers.dev/add', pic('h-join', 'Put your own apps on OpenStore', '100%')),
-    link('https://openstore.pfay.workers.dev/add', pic('join', 'How to put your apps on OpenStore: 4 steps', '100%')),
+    link('https://openstore.cc.cd/add', pic('h-join', 'Put your own apps on OpenStore', '100%')),
+    link('https://openstore.cc.cd/add', pic('join', 'How to put your apps on OpenStore: 4 steps', '100%')),
     `<p>${tight(FOOTER, 2, ([n, , label, , href]) => link(href, pic(`link-${n}`, label, '50%', 'top')))}</p>`,
   ].join('\n\n') + '\n'
   writeFileSync(join(ROOT, 'README.md'), md)
