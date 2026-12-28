@@ -333,6 +333,8 @@ const LINKS = [
   ['portfolio', '~/portfolio', 'portfolio', 'everything I have built', 'https://p32929.github.io/'],
   ['openstore', '~/openstore', 'openstore', 'download my apps', STORE_DEV],
 ]
+// One full-width card under the two links.
+const SHOP = ['shop', '', 'shop', 'calperch desktop calendar, licence keys for electron apps, project stories for developers', 'https://p32929.gumroad.com']
 
 async function main() {
   const [gh, apps, featured] = [await github(), openstore(), await featuredCount()]
@@ -375,6 +377,7 @@ async function main() {
     write(`h-fav-${mode}.svg`, heading(t, 'ls ~/favourites'))
     write(`h-new-${mode}.svg`, heading(t, 'whatsnew'))
     for (const [name, title, label, line] of [...LINKS, ...FOOTER]) write(`link-${name}-${mode}.svg`, cell(linkCard(t, ROW / 2 - GAP, title, label, line)))
+    write(`link-shop-${mode}.svg`, cell(linkCard(t, ROW - GAP, SHOP[1], SHOP[2], SHOP[3])))
     write(`h-links-${mode}.svg`, heading(t, 'ls ~/links'))
     write(`h-join-${mode}.svg`, heading(t, 'openstore join'))
     write(`join-${mode}.svg`, joinPanel(t))
@@ -410,7 +413,7 @@ async function main() {
     '<!-- This file is made by scripts/build.mjs every day. Edit the script, not this file. -->',
     link('https://p32929.github.io/', pic('hero', 'Fayaz Bin Salam, software engineer', '100%')),
     link('https://p32929.github.io/', pic('h-links', 'Links', '100%')),
-    `<p>${tight(LINKS, 2, ([n, , label, , href]) => link(href, pic(`link-${n}`, label, '50%', 'top')))}</p>`,
+    `<p>${tight(LINKS, 2, ([n, , label, , href]) => link(href, pic(`link-${n}`, label, '50%', 'top')))}<br>${link(SHOP[4], pic('link-shop', `${SHOP[2]}: ${SHOP[3]}`, '100%', 'top'))}</p>`,
     link(STORE_DEV, pic('h-fav', 'My favourite projects', '100%')),
     featuredCards(),
     link(`https://github.com/${USER}?tab=repositories&sort=updated`, pic('h-new', "What's new", '100%')),
