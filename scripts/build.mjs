@@ -18,7 +18,7 @@ const TOKEN = process.env.GITHUB_TOKEN
 if (!TOKEN) throw new Error('GITHUB_TOKEN is not set')
 
 // Repos that are not "work": templates, tests, examples, this profile.
-const NOT_WORK = /p32929\.github\.io|openstore|boilerplate|example|test|counter|template|starter|^p32929$|^hire$|^\.github$|^\.gitignore$|portfolio|SomeHowTos|UniversityCodes|SimpleWidget/i
+const NOT_WORK = /p32929\.github\.io|openstore|boilerplate|example|test|counter|template|starter|^p32929$|^hire$|^\.github$|^\.gitignore$|portfolio|^cacheline$|SomeHowTos|UniversityCodes|SimpleWidget/i
 // Commits that are housekeeping, not real work.
 const HOUSEKEEPING = /^(README|docs?[:(]|chore: refresh|Update README|Add files via upload$)/i
 
