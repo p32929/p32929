@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- The Cacheline entries show the channel's new name, Unhelpful Desk, and its new repo. The old repo, which only forwards visitors now, is left out of "What's new".
+- The entries of the channel Unhelpful Desk (before: Cacheline) show its new name, new repo and new OpenStore address. The old repo, which only forwards visitors now, is left out of "What's new".
 - OpenStore links use the new address, openstore.cc.cd.
 
 ## 2026-11
